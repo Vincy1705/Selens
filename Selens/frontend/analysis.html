@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Selens - Document Analysis</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header bar -->
+    <div class="section-header">
+      <div class="section-title">
+        <span class="icon">📄</span>
+        <h1>Current Document Analysis</h1>
+      </div>
+      <div class="section-actions">
+        <button class="icon-btn" title="Download">⬇️</button>
+        <button class="icon-btn" title="Share">🔗</button>
+      </div>
+    </div>
+
+    <!-- Current doc + extracted info -->
+    <div class="card big">
+      <div class="two-col">
+        <div>
+          <div class="doc-type">
+            <div class="doc-badge">
+              <div class="doc-badge-icon">📄</div>
+            </div>
+            <div class="doc-type-text">
+              <div class="small-label">DOCUMENT TYPE</div>
+              <div class="doc-main" id="docType">Invoice</div>
+            </div>
+            <div class="pill blue" id="fileExt">PDF</div>
+          </div>
+
+          <div class="info-row">
+            <div class="row-icon">🕒</div>
+            <div>
+              <div class="muted">Upload Time</div>
+              <div class="row-value" id="uploadTime">--</div>
+            </div>
+          </div>
+
+          <div class="info-row soft-green">
+            <div class="row-icon green">✅</div>
+            <div>
+              <div class="muted">Processing Status</div>
+              <div class="pill green" id="statusPill">Completed</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="title-row">
+            <span class="icon">🧾</span>
+            <h2>Extracted Information</h2>
+          </div>
+
+          <div class="kv" id="extractedBox">
+            <!-- inserted by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Analysis & Risk -->
+    <div class="section-header purple-tint">
+      <div class="section-title">
+        <span class="icon">📊</span>
+        <h1>AI Analysis & Risk Assessment</h1>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="mini-head">
+          <div>
+            <div class="small-label">EXTRACTION CONFIDENCE</div>
+            <div class="huge" id="extractConf">--%</div>
+          </div>
+          <div class="circle purple">◎</div>
+        </div>
+        <div class="progress">
+          <div class="bar" id="extractConfBar"></div>
+        </div>
+        <div class="badge-row">
+          <span class="pill soft-green" id="extractLabel">High Confidence</span>
+          <span class="muted">Recommended for auto-processing</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mini-head">
+          <div>
+            <div class="small-label">FRAUD RISK SCORE</div>
+            <div class="huge green-text" id="fraudRisk">--%</div>
+          </div>
+          <div class="circle green">🛡️</div>
+        </div>
+        <div class="progress">
+          <div class="bar greenbar" id="fraudRiskBar"></div>
+        </div>
+        <div class="badge-row">
+          <span class="pill soft-green" id="fraudLabel">Low Risk</span>
+          <span class="muted" id="fraudNotes">--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Risk distribution -->
+    <div class="section-header">
+      <div class="section-title">
+        <span class="icon">⚠️</span>
+        <h1>Risk Distribution</h1>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="riskDist"></div>
+    </div>
+
+    <!-- Security overview -->
+    <div class="section-header green-tint">
+      <div class="section-title">
+        <span class="icon">🛡️</span>
+        <h1>Security Overview</h1>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-list" id="securityOverview"></div>
+    </div>
+
+    <!-- Security & Integrity Status -->
+    <div class="section-header green-tint">
+      <div class="section-title">
+        <span class="icon">✅</span>
+        <h1>Security & Integrity Status</h1>
+      </div>
+    </div>
+
+    <div class="card big mint">
+      <div class="center">
+        <div class="big-icon">🛡️</div>
+        <div class="pill green bigpill" id="allSecure">All Systems Secure</div>
+        <div class="muted" id="lastVerified">Last verified: --</div>
+      </div>
+
+      <div class="grid2" style="margin-top:18px">
+        <div class="mini-card">
+          <div class="mini-ico">🔒</div>
+          <div class="mini-txt">
+            <div class="muted">Encryption</div>
+            <div class="strong" id="encText">AES-256</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-ico">👤</div>
+          <div class="mini-txt">
+            <div class="muted">Access Control</div>
+            <div class="strong" id="rbacText">RBAC</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-ico">🗂️</div>
+          <div class="mini-txt">
+            <div class="muted">Data Classification</div>
+            <div class="strong" id="classText">Confidential</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-ico">🧾</div>
+          <div class="mini-txt">
+            <div class="muted">File Integrity</div>
+            <div class="strong" id="integrityText">Verified</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PII Protection -->
+    <div class="section-header">
+      <div class="section-title">
+        <span class="icon">🔒</span>
+        <h1>PII Protection & Data Security</h1>
+      </div>
+      <div class="section-actions">
+        <button class="btn-outline" id="toggleAuthorized">View Authorized</button>
+      </div>
+    </div>
+
+    <div class="card big">
+      <div class="banner">
+        <div class="banner-ico">🛡️</div>
+        <div>
+          <div class="banner-title">Enterprise-Grade Data Protection</div>
+          <div class="muted">
+            All personally identifiable information is encrypted/masked. Access is controlled and logged.
+          </div>
+          <div class="chips">
+            <span class="pill soft-green">End-to-End Encryption</span>
+            <span class="pill soft-blue">AES-256 Encrypted</span>
+            <span class="pill soft-purple">Access Logged</span>
+            <span class="pill soft-blue">Authorized Only</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2" id="piiGrid" style="margin-top:16px"></div>
+
+      <div class="note">
+        <div class="note-title">Secure Access & Compliance Standards</div>
+        <div class="muted">
+          PII data access is logged and limited to authorized personnel. (Demo text for hackathon UI)
+        </div>
+      </div>
+    </div>
+
+    <!-- Confidence trend -->
+    <div class="section-header">
+      <div class="section-title">
+        <span class="icon">📈</span>
+        <h1>Confidence Score Trend</h1>
+      </div>
+    </div>
+
+    <div class="card big">
+      <div id="trendBars"></div>
+
+      <div class="grid3" style="margin-top:20px">
+        <div class="stat blue-soft">
+          <div class="stat-val" id="currentVal">--%</div>
+          <div class="muted">Current</div>
+        </div>
+        <div class="stat green-soft">
+          <div class="stat-val green-text" id="growthVal">--%</div>
+          <div class="muted">Growth</div>
+        </div>
+        <div class="stat purple-soft">
+          <div class="stat-val purple-text" id="avgVal">--%</div>
+          <div class="muted">Average</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent activity -->
+    <div class="section-header">
+      <div class="section-title">
+        <span class="icon">〰️</span>
+        <h1>Recent Document Activity</h1>
+      </div>
+      <div class="section-actions">
+        <button class="btn-outline">Filter</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>TIME</th>
+            <th>DOCUMENT</th>
+            <th>STATUS</th>
+            <th>CONFIDENCE</th>
+            <th>RISK LEVEL</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="activityBody">
+          <tr><td colspan="6" class="muted">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
